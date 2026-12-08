@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#123d2b" />
+  <meta name="description" content="Private, offline-first meeting transcription and minutes for NUPRC." />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <title>NUPRC Minute — Offline minutes studio</title>
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="#" aria-label="NUPRC Minute home"><span class="brand-seal">N</span><span><strong>NUPRC</strong><small>MINUTE STUDIO</small></span></a>
+      <div class="workspace-label">WORKSPACE</div>
+      <nav class="main-nav" aria-label="Workspace tabs">
+        <button class="nav-item active" data-tab="record"><span class="nav-icon">◉</span> Record & transcribe</button>
+        <button class="nav-item" data-tab="minutes"><span class="nav-icon">▤</span> Minutes draft</button>
+        <button class="nav-item" data-tab="actions"><span class="nav-icon">✓</span> Action items</button>
+        <button class="nav-item" data-tab="history"><span class="nav-icon">◷</span> Local history <span id="history-count" class="nav-count">0</span></button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="privacy-card"><span class="privacy-dot"></span><div><strong>Private by design</strong><small>Audio stays on this device</small></div></div>
+        <a class="help-link" href="./guide.html" target="_blank">Offline setup guide ↗</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar"><div class="mobile-brand"><span class="brand-seal">N</span><strong>NUPRC Minute</strong></div><div class="connection-status"><span class="online-indicator"></span><span id="connection-label">Ready offline</span></div><button class="icon-button install-button" id="install-button" hidden aria-label="Install app">⇩<span>Install</span></button></header>
+      <section class="page-heading"><div><div class="eyebrow">MEETING WORKSPACE <span class="separator">/</span> <span id="heading-context">AUDIO INTAKE</span></div><h1 id="page-title">Record & transcribe</h1><p id="page-subtitle">Turn meeting audio into a clear, structured record — privately on this device.</p></div><div class="heading-actions"><span class="offline-pill"><span></span> OFFLINE READY</span></div></section>
+
+      <section id="tab-record" class="tab-panel active">
+        <div class="work-grid">
+          <div class="primary-column">
+            <article class="card intake-card">
+              <div class="card-title-row"><div><span class="section-kicker">01 / AUDIO SOURCE</span><h2>Bring in your meeting audio</h2><p class="muted">Choose one or more recordings. Files are queued by recording date, then name.</p></div><span class="step-badge">1</span></div>
+              <label class="dropzone" id="dropzone"><input id="audio-files" type="file" accept="audio/mpeg,audio/mp4,audio/wav,audio/ogg,audio/aac,.mp3,.m4a,.wav,.ogg,.aac" multiple /><span class="upload-icon">↑</span><strong>Drop audio files here</strong><span>or <em>browse your device</em></span><small>MP3 · M4A · WAV · OGG · AAC</small></label>
+              <div class="queue-head"><strong>Audio queue</strong><span id="queue-count">0 files</span></div><div id="queue-list" class="queue-list empty-queue"><div class="queue-empty">Your selected recordings will appear here.</div></div>
+              <div class="queue-footer"><span class="muted">16 kHz mono · local processing</span><button id="transcribe-button" class="button button-primary" disabled><span>✦</span> Transcribe queue</button></div>
+            </article>
+            <article class="card transcript-card">
+              <div class="transcript-heading"><div><span class="section-kicker">02 / VERBATIM RECORD</span><h2>Raw transcript</h2></div><div class="transcript-tools"><button id="copy-transcript" class="button button-quiet" disabled>Copy</button><button id="export-txt" class="button button-quiet" disabled>↓ .TXT</button><button id="export-docx" class="button button-quiet" disabled>↓ .DOCX</button></div></div>
+              <textarea id="transcript" class="transcript-editor" placeholder="Your transcript will appear here. You can also paste or edit text manually…" spellcheck="true" aria-label="Raw verbatim transcript"></textarea>
+              <div class="transcript-meta"><span>VERBATIM TRANSCRIPT <span class="live-dot"></span></span><span><b id="word-count">0</b> words <i>·</i> <b id="char-count">0</b> characters</span></div>
+            </article>
+          </div>
+          <aside class="right-column">
+            <article class="card recorder-card"><span class="section-kicker">LIVE CAPTURE</span><h2>Record a meeting</h2><p class="muted">Capture audio from your device microphone, then add it to the queue.</p><div class="mic-orb" id="mic-orb"><span>●</span></div><div id="recording-clock" class="recording-clock">00:00</div><div id="recording-status" class="recording-status">Microphone ready</div><button id="record-button" class="button button-dark button-wide">Start recording</button><small class="privacy-note">🔒 Audio is processed locally and never uploaded.</small></article>
+            <article class="card engine-card"><div class="engine-heading"><span class="engine-icon">⌘</span><div><span class="section-kicker">LOCAL ENGINE</span><strong>Whisper Tiny · English</strong></div><span id="model-state" class="engine-state">Not loaded</span></div><p id="model-description" class="muted">The speech model downloads once, then stays cached in this browser for offline sessions.</p><div class="model-progress"><span id="model-progress-fill"></span></div><div id="model-progress-label" class="progress-label">Ready to initialize on first transcription</div><button id="load-model" class="text-button">Prepare offline model →</button></article>
+            <div class="tip-card"><span>✦</span><p><strong>Good to know</strong>Long recordings take longer. Keep this tab open while the local model processes your queue.</p></div>
+          </aside>
+        </div>
+      </section>
+
+      <section id="tab-minutes" class="tab-panel"><div class="editor-layout"><div class="card document-card"><div class="document-toolbar"><div><span class="section-kicker">STRUCTURED RECORD</span><h2>Draft minutes</h2></div><div class="toolbar-actions"><button id="regenerate-minutes" class="button button-quiet">↻ Extract from transcript</button><button id="minutes-export" class="button button-primary">↓ Export official .DOCX</button></div></div><div class="document-fields"><div class="field-row"><label>Meeting title<input id="meeting-title" placeholder="e.g. Technical Committee Meeting" /></label><label>Date<input id="meeting-date" type="date" /></label></div><div class="field-row"><label>Venue<input id="meeting-venue" placeholder="Meeting room / virtual platform" /></label><label>Chairperson<input id="meeting-chair" placeholder="Name and title" /></label></div><label>Attendees <small>One name per line</small><textarea id="meeting-attendees" rows="3" placeholder="Enter attendees, one per line"></textarea></label><label>Agenda / discussion points <small>One point per line</small><textarea id="meeting-agenda" rows="3" placeholder="Enter agenda items, one per line"></textarea></label><label>Safety brief <small>Optional, unnumbered in official document</small><textarea id="meeting-safety" rows="2" placeholder="Opening safety moment or HSE briefing"></textarea></label><label>Minutes draft <small>Review, edit and confirm before circulation</small><textarea id="minutes-body" rows="12" placeholder="Structured minutes will appear here after extraction…"></textarea></label><div class="document-footnote"><span>ⓘ</span> Extraction is deterministic and runs entirely in your browser. Please verify names, decisions and dates.</div></div></div><aside class="card extraction-card"><span class="section-kicker">EXTRACTION NOTES</span><h3>Review before sharing</h3><p class="muted">This draft is built from your transcript using local rules. It is a helpful starting point, not an approved record.</p><div class="extract-stat"><span>Source transcript</span><strong id="source-stat">No transcript yet</strong></div><div class="extract-stat"><span>Actionable items found</span><strong id="action-stat">0</strong></div><button class="button button-outline button-wide" data-go-tab="actions">Review action tracker</button><div class="rules-note"><strong>What gets extracted</strong><ul><li>Opening and attendance context</li><li>Discussion statements grouped into topics</li><li>Decision, agreement and follow-up cues</li><li>Named owners and due-date phrases</li></ul></div></aside></div></section>
+
+      <section id="tab-actions" class="tab-panel"><div class="card action-card"><div class="document-toolbar"><div><span class="section-kicker">FOLLOW-THROUGH</span><h2>Action items tracker</h2><p class="muted">Track decisions and commitments found in the transcript.</p></div><button id="add-action" class="button button-primary">＋ Add action</button></div><div class="action-summary"><div><span>OPEN</span><strong id="open-actions">0</strong></div><div><span>COMPLETED</span><strong id="done-actions">0</strong></div><div><span>ALL ITEMS</span><strong id="total-actions">0</strong></div></div><div class="table-scroll"><table class="action-table"><thead><tr><th>STATUS</th><th>ACTION / DECISION</th><th>OWNER</th><th>DUE</th><th></th></tr></thead><tbody id="action-rows"><tr><td colspan="5" class="empty-actions">No action items yet. Extract them from a transcript or add one.</td></tr></tbody></table></div><div class="tracker-footer"><span>Saved automatically to this device</span><button id="export-actions" class="button button-quiet">↓ Export actions .CSV</button></div></div></section>
+
+      <section id="tab-history" class="tab-panel"><div class="card history-card"><div class="document-toolbar"><div><span class="section-kicker">ON THIS DEVICE ONLY</span><h2>Local history</h2><p class="muted">Your saved transcripts and minutes. Nothing syncs to a server.</p></div><button id="clear-history" class="button button-quiet">Clear history</button></div><div id="history-list" class="history-list"><div class="history-empty"><span>◷</span><strong>No saved meetings yet</strong><p>Completed transcripts and minutes will be kept here on this device.</p></div></div></div></section>
+      <footer class="app-footer"><span>NUprc Minute <i>·</i> Private, offline-first meeting notes</span><span>Built for local use <span class="footer-dot"></span></span></footer>
+    </main>
+  </div>
+  <dialog id="action-dialog" class="modal"><form method="dialog" id="action-form"><div class="modal-head"><div><span class="section-kicker">FOLLOW-THROUGH</span><h2>Add action item</h2></div><button class="modal-close" value="cancel" aria-label="Close">×</button></div><label>Action / decision<input id="new-action-text" required placeholder="Describe the agreed action" /></label><div class="field-row"><label>Owner<input id="new-action-owner" placeholder="Name / team" /></label><label>Due date<input id="new-action-due" type="date" /></label></div><div class="modal-actions"><button class="button button-quiet" value="cancel">Cancel</button><button id="save-action" class="button button-primary" value="save">Add to tracker</button></div></form></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+{
+  "id": "./",
+  "name": "NUPRC Minute — Offline Minutes Studio",
+  "short_name": "NUPRC Minute",
+  "description": "Private, offline-first meeting transcription and minutes for NUPRC.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#f5f7f4",
+  "theme_color": "#123d2b",
+  "categories": ["productivity", "business"],
+  "icons": [
+    { "src": "./icon.svg", "sizes": "any", "type": "image/svg+xml", "purpose": "any maskable" }
+  ]
+}
