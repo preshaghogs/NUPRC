@@ -2,7 +2,7 @@ name: Deploy NUPRC Minute to GitHub Pages
 
 on:
   push:
-    branches: [arena/bfd9d3e2-nuprc]
+    branches: [main, arena/bfd9d3e2-nuprc]
   workflow_dispatch:
 
 permissions:
