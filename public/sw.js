@@ -1,7 +1,7 @@
-const VERSION = 'nuprc-minute-v1';
+const VERSION = 'nuprc-minute-v2';
 const SHELL = `${VERSION}-shell`;
 const RUNTIME = `${VERSION}-runtime`;
-const MODEL = `${VERSION}-model`;
+const MODEL = 'nuprc-minute-model-cache';
 const CORE = ['./', './index.html', './manifest.json', './icon.svg', './guide.html', './sw.js'];
 const MAX_RUNTIME_ENTRIES = 300;
 
@@ -27,7 +27,7 @@ self.addEventListener('install', event => {
 self.addEventListener('activate', event => {
   event.waitUntil((async () => {
     const keys = await caches.keys();
-    await Promise.all(keys.filter(key => key.startsWith('nuprc-minute-') && ![SHELL, RUNTIME, MODEL].includes(key)).map(key => caches.delete(key)));
+    await Promise.all(keys.filter(key => key.startsWith('nuprc-minute-') && ![SHELL, RUNTIME, MODEL, 'nuprc-minute-v1-model'].includes(key)).map(key => caches.delete(key)));
     await self.clients.claim();
   })());
 });

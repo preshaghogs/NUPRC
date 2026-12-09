@@ -2,7 +2,7 @@
 
 A self-contained, offline-first Progressive Web App for private meeting transcription and minutes. There is no application backend, account, API key, or audio upload. The UI, extraction rules, audio resampling, DOCX creation, and Whisper inference run in the browser on the user's device.
 
-> **First-use requirement:** Offline speech recognition uses Whisper Tiny English. The model (roughly tens of megabytes; exact download size depends on the model files selected by Transformers.js) must be downloaded once while online using **Prepare offline model**. Keep the app open until it says **Ready**. The browser then caches the model/runtime for future Airplane Mode use. Model download is the only network-dependent feature; it is not bundled into this repository because that would make every app update very large. The model is English-only and transcription quality depends on audio, accents, and device speed. Review all output.
+> **Online and offline:** Transcription runs on-device in both modes. On first use, **Transcribe queue** automatically downloads Whisper Tiny English (or use **Prepare speech model**) while online. Keep the app open until it says **Ready**; the browser then caches the model/runtime for later Airplane Mode sessions. No audio is uploaded. Model weights are not bundled into the repository, to avoid making each app update very large. The model is English-only; transcription quality depends on audio, accents, and device speed. Review all output.
 
 ## Run locally
 
@@ -12,7 +12,7 @@ A PWA/service worker needs a secure origin. `file://` does not support service w
 2. From this folder run `npm install --ignore-scripts` and then `npm run dev`.
 3. Open the local URL Vite prints (normally `http://localhost:5173`). For a production build, run `npm run build`; the static site is written to `dist/`.
 4. To serve the built files without Vite, run `python -m http.server 8000 --directory dist` (Windows: `py -m http.server 8000 --directory dist`) and open `http://localhost:8000`.
-5. While online, choose **Prepare offline model** and wait for **Ready**. Visit the app once so the service worker can cache the application bundle. Then test by enabling Airplane Mode and reloading.
+5. While online, either press **Prepare speech model** or start **Transcribe queue**. The first run downloads the local Whisper model and shows progress; after it reports **Ready**, transcription works on this device online and offline. Visit the app once so the service worker can cache the application bundle, then test by enabling Airplane Mode and reloading.
 
 Microphone permission is available on HTTPS or `localhost`. The app accepts MP3, M4A, WAV, OGG, and AAC files supported by the browser's local audio decoder. Audio is decoded, mixed to mono, and resampled to 16 kHz in browser memory. Recordings are processed sequentially in chronological order (date in filename when available; otherwise file modified time). The app stores transcripts/minutes in IndexedDB and preferences/actions in localStorage; it does not keep the original audio. Deleting site data removes the local records and cached model.
 
@@ -31,7 +31,7 @@ The workflow publishes only the built static files from `dist/`; model weights a
 ## Install on Android
 
 1. Open the HTTPS GitHub Pages URL in Chrome or Edge while online.
-2. Wait for the app to load, tap **Prepare offline model**, and wait until it reports **Ready**. Allow the page to finish its first offline-cache setup.
+2. Wait for the app to load, tap **Prepare speech model** or start transcription, and wait until it reports **Ready**. Allow the page to finish its first offline-cache setup.
 3. Open the browser menu (⋮) and choose **Install app** or **Add to Home screen**, then confirm.
 4. Open **NUPRC Minute** from the home screen. It launches standalone and works in Airplane Mode after the model and app shell have been cached.
 

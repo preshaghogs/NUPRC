@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="theme-color" content="#123d2b" />
-  <meta name="description" content="Private, offline-first meeting transcription and minutes for NUPRC." />
+  <meta name="description" content="Private, on-device meeting transcription and minutes for NUPRC, online or offline." />
   <link rel="manifest" href="./manifest.json" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <title>NUPRC Minute — Offline minutes studio</title>
@@ -47,7 +47,7 @@
           </div>
           <aside class="right-column">
             <article class="card recorder-card"><span class="section-kicker">LIVE CAPTURE</span><h2>Record a meeting</h2><p class="muted">Capture audio from your device microphone, then add it to the queue.</p><div class="mic-orb" id="mic-orb"><span>●</span></div><div id="recording-clock" class="recording-clock">00:00</div><div id="recording-status" class="recording-status">Microphone ready</div><button id="record-button" class="button button-dark button-wide">Start recording</button><small class="privacy-note">🔒 Audio is processed locally and never uploaded.</small></article>
-            <article class="card engine-card"><div class="engine-heading"><span class="engine-icon">⌘</span><div><span class="section-kicker">LOCAL ENGINE</span><strong>Whisper Tiny · English</strong></div><span id="model-state" class="engine-state">Not loaded</span></div><p id="model-description" class="muted">The speech model downloads once, then stays cached in this browser for offline sessions.</p><div class="model-progress"><span id="model-progress-fill"></span></div><div id="model-progress-label" class="progress-label">Ready to initialize on first transcription</div><button id="load-model" class="text-button">Prepare offline model →</button></article>
+            <article class="card engine-card"><div class="engine-heading"><span class="engine-icon">⌘</span><div><span class="section-kicker">LOCAL ENGINE</span><strong>Whisper Tiny · English</strong></div><span id="model-state" class="engine-state">Not loaded</span></div><p id="model-description" class="muted">First use downloads Whisper to this device. It transcribes locally online and offline; once cached, it also works in Airplane Mode.</p><div class="model-progress"><span id="model-progress-fill"></span></div><div id="model-progress-label" class="progress-label">Ready to initialize on first transcription</div><button id="load-model" class="text-button">Prepare speech model →</button></article>
             <div class="tip-card"><span>✦</span><p><strong>Good to know</strong>Long recordings take longer. Keep this tab open while the local model processes your queue.</p></div>
           </aside>
         </div>
