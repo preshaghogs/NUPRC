@@ -1,4 +1,4 @@
-const VERSION = 'nuprc-minute-v3';
+const VERSION = 'nuprc-minute-v4';
 const SHELL = `${VERSION}-shell`;
 const RUNTIME = `${VERSION}-runtime`;
 const MODEL = 'nuprc-minute-model-cache';
