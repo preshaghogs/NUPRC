@@ -39,7 +39,7 @@ On Windows, use Chrome/Edge's **Install NUPRC Minute** button (or the install ic
 
 ## Included features
 
-- Multi-file chronological queue and live microphone capture; local 16 kHz mono resampling; Whisper Tiny English ASR in a dedicated browser worker so inference does not block the interface.
+- Multi-file chronological queue and live microphone capture; local 16 kHz mono resampling; Whisper Tiny English runs in a dedicated browser worker in sequential 30-second windows with 5-second overlap, showing per-window progress and saving partial transcript output.
 - Editable verbatim transcript, live word/character counts, plain-text export, and Word export.
 - Deterministic rule-based extraction for discussions, decisions and action cues; editable minutes and an action tracker.
 - Offline DOCX generator with a locally drawn 320×320 NUPRC-style emblem, A4 page dimensions, Times New Roman, fixed-width tables, attendance and four-column sign-off.
@@ -47,4 +47,4 @@ On Windows, use Chrome/Edge's **Install NUPRC Minute** button (or the install ic
 
 ## Privacy and limitations
 
-No application endpoint receives audio or meeting text. The model is fetched directly from its public model repository during initial setup and cached in browser storage; no API key is used. After cache warm-up, transcription can run without a network. Browser/device support for audio codecs and microphone recording can vary. Whisper Tiny English does not reliably transcribe other languages. The minutes extractor is deterministic, intentionally conservative, and is not a substitute for human verification or approved records. Exported DOCX includes a generated NUPRC-inspired emblem and is a template—not an official Commission-issued form.
+No application endpoint receives audio or meeting text. The model is fetched directly from its public model repository during initial setup and cached in browser storage; no API key is used. After cache warm-up, transcription can run without a network. Browser/device support for audio codecs and microphone recording can vary. The browser decodes each source file before creating the 16 kHz chunks, so exceptionally long or large source files can still require substantial memory; split those recordings into shorter files before importing. Whisper Tiny English does not reliably transcribe other languages. The minutes extractor is deterministic, intentionally conservative, and is not a substitute for human verification or approved records. Exported DOCX includes a generated NUPRC-inspired emblem and is a template—not an official Commission-issued form.
