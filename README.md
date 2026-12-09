@@ -39,7 +39,7 @@ On Windows, use Chrome/Edge's **Install NUPRC Minute** button (or the install ic
 
 ## Included features
 
-- Multi-file chronological queue and live microphone capture; local 16 kHz mono resampling; on-device Transformers.js Whisper Tiny English ASR.
+- Multi-file chronological queue and live microphone capture; local 16 kHz mono resampling; Whisper Tiny English ASR in a dedicated browser worker so inference does not block the interface.
 - Editable verbatim transcript, live word/character counts, plain-text export, and Word export.
 - Deterministic rule-based extraction for discussions, decisions and action cues; editable minutes and an action tracker.
 - Offline DOCX generator with a locally drawn 320×320 NUPRC-style emblem, A4 page dimensions, Times New Roman, fixed-width tables, attendance and four-column sign-off.

@@ -42,6 +42,11 @@ const offlineBundleManifest = {
 export default defineConfig({
   base: './',
   plugins: [offlineBundleManifest],
+  worker: {
+    rollupOptions: {
+      output: { assetFileNames: 'assets/[name][extname]' }
+    }
+  },
   build: {
     assetsDir: 'assets',
     chunkSizeWarningLimit: 1200,
